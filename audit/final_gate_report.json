@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-08-09T23:20:38+08:00",
+  "final_gate": "FAIL",
+  "checks": [
+    {
+      "check_id": "state.audit",
+      "status": "FAIL",
+      "message": "Current state is 'INIT'; FINAL promotion requires AUDITING.",
+      "evidence": "workflow/state.json"
+    },
+    {
+      "check_id": "problem.coverage",
+      "status": "FAIL",
+      "message": "Registered subproblems: 0; all must have status='answered'.",
+      "evidence": "workflow/state.json"
+    },
+    {
+      "check_id": "audit.schema",
+      "status": "PASS",
+      "message": "Loaded 0 audit issues.",
+      "evidence": "audit/issues.json"
+    },
+    {
+      "check_id": "audit.p0",
+      "status": "PASS",
+      "message": "Unresolved P0: []",
+      "evidence": "audit/issues.json"
+    },
+    {
+      "check_id": "audit.key_p1",
+      "status": "PASS",
+      "message": "Unresolved key P1: []",
+      "evidence": "audit/issues.json"
+    },
+    {
+      "check_id": "artifact.audit/audit_report.md",
+      "status": "PASS",
+      "message": "Required audit artifact: audit/audit_report.md",
+      "evidence": "audit/audit_report.md"
+    },
+    {
+      "check_id": "artifact.audit/reproducibility_report.md",
+      "status": "PASS",
+      "message": "Required audit artifact: audit/reproducibility_report.md",
+      "evidence": "audit/reproducibility_report.md"
+    },
+    {
+      "check_id": "artifact.audit/compliance_report.md",
+      "status": "PASS",
+      "message": "Required audit artifact: audit/compliance_report.md",
+      "evidence": "audit/compliance_report.md"
+    },
+    {
+      "check_id": "ai.log",
+      "status": "PASS",
+      "message": "AI log errors: []",
+      "evidence": "logs/ai_usage.jsonl"
+    },
+    {
+      "check_id": "ai.pending",
+      "status": "PASS",
+      "message": "Pending core AI reviews: []",
+      "evidence": "logs/ai_usage.jsonl"
+    },
+    {
+      "check_id": "claims.present",
+      "status": "FAIL",
+      "message": "Core claims registered: 0",
+      "evidence": "paper/claim_registry.csv"
+    },
+    {
+      "check_id": "claims.traceability",
+      "status": "PASS",
+      "message": "Claim errors: []",
+      "evidence": "paper/claim_registry.csv"
+    },
+    {
+      "check_id": "figures.sources",
+      "status": "PASS",
+      "message": "Figure source errors: []",
+      "evidence": "paper/figure_registry.csv"
+    },
+    {
+      "check_id": "references.verified",
+      "status": "FAIL",
+      "message": "Reference errors: ['no references registered']",
+      "evidence": "paper/reference_registry.csv"
+    },
+    {
+      "check_id": "reproducibility",
+      "status": "FAIL",
+      "message": "Successful experiments: 0; problems: ['no successful experiment is recorded']",
+      "evidence": "logs/experiment_log.csv"
+    },
+    {
+      "check_id": "support.support_materials/AI工具使用详情.md",
+      "status": "PASS",
+      "message": "Required support artifact: support_materials/AI工具使用详情.md",
+      "evidence": "support_materials/AI工具使用详情.md"
+    },
+    {
+      "check_id": "support.support_materials/AI工具使用详情.pdf",
+      "status": "FAIL",
+      "message": "Required support artifact: support_materials/AI工具使用详情.pdf",
+      "evidence": "support_materials/AI工具使用详情.pdf"
+    },
+    {
+      "check_id": "support.support_materials/manifest.md",
+      "status": "PASS",
+      "message": "Required support artifact: support_materials/manifest.md",
+      "evidence": "support_materials/manifest.md"
+    },
+    {
+      "check_id": "support.paper/ai_usage_statement.md",
+      "status": "PASS",
+      "message": "Required support artifact: paper/ai_usage_statement.md",
+      "evidence": "paper/ai_usage_statement.md"
+    },
+    {
+      "check_id": "attestation.all_code_runnable",
+      "status": "FAIL",
+      "message": "Human attestation all_code_runnable must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.key_results_reproducible",
+      "status": "FAIL",
+      "message": "Human attestation key_results_reproducible must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.all_figures_sourced",
+      "status": "FAIL",
+      "message": "Human attestation all_figures_sourced must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.all_key_numbers_sourced",
+      "status": "FAIL",
+      "message": "Human attestation all_key_numbers_sourced must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.abstract_numbers_match_body",
+      "status": "FAIL",
+      "message": "Human attestation abstract_numbers_match_body must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.references_exist",
+      "status": "FAIL",
+      "message": "Human attestation references_exist must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.citations_match",
+      "status": "FAIL",
+      "message": "Human attestation citations_match must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.support_materials_complete",
+      "status": "FAIL",
+      "message": "Human attestation support_materials_complete must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.identity_removed",
+      "status": "FAIL",
+      "message": "Human attestation identity_removed must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "attestation.current_format_verified",
+      "status": "FAIL",
+      "message": "Human attestation current_format_verified must be true, signed, dated, and evidence-backed.",
+      "evidence": null
+    },
+    {
+      "check_id": "compliance.current",
+      "status": "PASS",
+      "message": "Official rule review age in days: 0.9726703086342593",
+      "evidence": "workflow/compliance_review.json"
+    },
+    {
+      "check_id": "documents.configured",
+      "status": "FAIL",
+      "message": "No final PDF/Word document is configured.",
+      "evidence": "workflow/final_gate_config.json"
+    }
+  ]
+}

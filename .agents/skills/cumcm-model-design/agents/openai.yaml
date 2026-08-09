@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Model Design"
+  short_description: "Design and compare testable mathematical models"
+  default_prompt: "Use $cumcm-model-design to compare baseline, main, and backup models for the framed subproblems."

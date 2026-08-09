@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Problem Framing"
+  short_description: "Frame contest questions before model selection"
+  default_prompt: "Use $cumcm-problem-framing to turn the supplied CUMCM problem into an auditable specification."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Audit and Debug"
+  short_description: "Audit math, code, evidence, and current rules"
+  default_prompt: "Use $cumcm-audit-debug to audit this CUMCM project and route every defect to the correct stage."

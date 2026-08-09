@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "require_registered_subproblems": true,
+  "allowed_subproblem_status": "answered",
+  "require_core_claims": true,
+  "require_official_rules_review": true,
+  "official_review_max_age_days": 7,
+  "required_support_files": [
+    "support_materials/AI工具使用详情.md",
+    "support_materials/AI工具使用详情.pdf",
+    "support_materials/manifest.md",
+    "paper/ai_usage_statement.md"
+  ],
+  "final_documents": [],
+  "max_final_document_bytes": 20971520
+}
