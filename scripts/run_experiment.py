@@ -17,6 +17,9 @@ FIELDS = [
     "experiment_id", "timestamp", "problem_id", "model", "dataset", "dataset_hash",
     "git_commit", "random_seed", "parameters", "command", "environment", "metrics",
     "output_files", "notes", "status", "return_code",
+    "experiment_hypothesis", "expected_information_gain", "estimated_runtime",
+    "decision_affected", "experiment_type", "improvement",
+    "meaningful_threshold", "value_control_status", "override_reason",
 ]
 
 
@@ -40,6 +43,42 @@ def append_row(log_path: Path, row: dict[str, object]) -> None:
         writer.writerow(row)
 
 
+def contest_elapsed_hours(root: Path) -> float | None:
+    clock = root / "workflow" / "contest_clock.json"
+    if not clock.is_file():
+        return None
+    try:
+        payload = json.loads(clock.read_text(encoding="utf-8"))
+        value = payload.get("elapsed_hours")
+        return float(value) if value is not None else None
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+
+def recent_low_gain_tuning_count(log_path: Path, model: str) -> int:
+    if not log_path.is_file():
+        return 0
+    count = 0
+    try:
+        with log_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        for row in reversed(rows):
+            if row.get("model") != model or row.get("experiment_type") != "tuning":
+                continue
+            try:
+                if float(row.get("improvement", "")) < float(row.get("meaningful_threshold", "")):
+                    count += 1
+                else:
+                    break
+            except (TypeError, ValueError):
+                break
+            if count >= 3:
+                break
+    except OSError:
+        return 0
+    return count
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run and log a reproducible CUMCM experiment.")
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -52,10 +91,31 @@ def main() -> int:
     parser.add_argument("--metrics-file", type=Path)
     parser.add_argument("--output", action="append", default=[])
     parser.add_argument("--notes", default="")
+    parser.add_argument("--hypothesis", default="NOT_RECORDED")
+    parser.add_argument("--information-gain", choices=("high", "medium", "low", "unknown"), default="unknown")
+    parser.add_argument("--estimated-runtime", default="UNKNOWN")
+    parser.add_argument("--decision-affected", default="NOT_RECORDED")
+    parser.add_argument("--experiment-type", choices=("baseline", "main", "validation", "sensitivity", "robustness", "tuning", "other"), default="other")
+    parser.add_argument("--improvement", type=float)
+    parser.add_argument("--meaningful-threshold", type=float)
+    parser.add_argument("--override-reason", default="", help="Audited reason to run an otherwise blocked experiment")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="Command after --")
     args = parser.parse_args()
 
     root = args.root.resolve()
+    value_control_status = "APPROVED"
+    low_value = args.information_gain == "low" or args.decision_affected == "NOT_RECORDED"
+    elapsed = contest_elapsed_hours(root)
+    if elapsed is not None and elapsed >= 48 and low_value:
+        value_control_status = "LOW_VALUE_EXPERIMENT_BLOCKED_AFTER_T48"
+    if args.experiment_type == "tuning" and recent_low_gain_tuning_count(root / "logs" / "experiment_log.csv", args.model) >= 3:
+        value_control_status = "TUNING_STOPPED_AFTER_THREE_LOW_GAINS"
+    if value_control_status != "APPROVED" and not args.override_reason.strip():
+        print(f"EXPERIMENT_BLOCKED = {value_control_status}", file=sys.stderr)
+        print("Redirect time to validation, paper, or audit; use --override-reason only for an auditable necessity.", file=sys.stderr)
+        return 3
+    if value_control_status != "APPROVED":
+        value_control_status = f"OVERRIDDEN:{value_control_status}"
     command = args.command[1:] if args.command and args.command[0] == "--" else args.command
     if not command:
         parser.error("provide an executable command after --")
@@ -114,6 +174,15 @@ def main() -> int:
         "notes": args.notes,
         "status": "succeeded" if completed.returncode == 0 else "failed",
         "return_code": completed.returncode,
+        "experiment_hypothesis": args.hypothesis,
+        "expected_information_gain": args.information_gain,
+        "estimated_runtime": args.estimated_runtime,
+        "decision_affected": args.decision_affected,
+        "experiment_type": args.experiment_type,
+        "improvement": "" if args.improvement is None else args.improvement,
+        "meaningful_threshold": "" if args.meaningful_threshold is None else args.meaningful_threshold,
+        "value_control_status": value_control_status,
+        "override_reason": args.override_reason,
     }
     append_row(root / "logs" / "experiment_log.csv", row)
     print(json.dumps({"experiment_id": experiment_id, "status": row["status"], "return_code": completed.returncode}, ensure_ascii=False))

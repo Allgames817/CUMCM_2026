@@ -1,0 +1,720 @@
+{
+  "family": "machine_learning",
+  "models": [
+    {
+      "id": "decision_tree",
+      "name": "Decision Tree",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "tabular",
+        "nonlinear",
+        "supervised"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure tabular, nonlinear, supervised is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Moderate sample; shallow trees may work with less data.",
+      "strengths": [
+        "Directly represents the tabular, nonlinear, supervised structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports tabular, nonlinear, supervised and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required tabular, nonlinear, supervised structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "random_forest",
+      "name": "Random Forest",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "tabular",
+        "nonlinear",
+        "supervised"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure tabular, nonlinear, supervised is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Moderate sample with enough observations per leaf and class.",
+      "strengths": [
+        "Directly represents the tabular, nonlinear, supervised structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports tabular, nonlinear, supervised and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required tabular, nonlinear, supervised structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "gradient_boosting_xgboost_compatible",
+      "name": "Gradient Boosting (XGBoost-compatible)",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "tabular",
+        "nonlinear",
+        "supervised"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure tabular, nonlinear, supervised is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Moderate-to-large sample with a separate tuning/validation budget.",
+      "strengths": [
+        "Directly represents the tabular, nonlinear, supervised structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports tabular, nonlinear, supervised and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required tabular, nonlinear, supervised structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "support_vector_machine",
+      "name": "Support Vector Machine",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "supervised",
+        "margin",
+        "nonlinear_optional"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure supervised, margin, nonlinear_optional is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Small-to-medium sample; kernel methods scale poorly with n.",
+      "strengths": [
+        "Directly represents the supervised, margin, nonlinear_optional structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports supervised, margin, nonlinear_optional and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required supervised, margin, nonlinear_optional structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "k_nearest_neighbors",
+      "name": "K-Nearest Neighbors",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "supervised",
+        "local_similarity"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure supervised, local_similarity is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough local neighbors after scaling; dimension must remain modest.",
+      "strengths": [
+        "Directly represents the supervised, local_similarity structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports supervised, local_similarity and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required supervised, local_similarity structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "simple_neural_network",
+      "name": "Simple Neural Network",
+      "family": "machine_learning",
+      "task_types": [
+        "classification",
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "supervised",
+        "nonlinear",
+        "high_data"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure supervised, nonlinear, high_data is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Large representative sample relative to network capacity.",
+      "strengths": [
+        "Directly represents the supervised, nonlinear, high_data structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Using a neural model on a small sample without beating simple leakage-safe baselines."
+      ],
+      "when_to_use": [
+        "Use when evidence supports supervised, nonlinear, high_data and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required supervised, nonlinear, high_data structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable.",
+        "Do not use as first choice for small data, high interpretability needs, or low compute budgets."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": true
+      }
+    }
+  ]
+}

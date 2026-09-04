@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "description": "Machine-checkable provenance graph. Edges point from evidence to the artifact it supports.",
+  "node_types": [
+    "problem",
+    "input",
+    "data",
+    "model",
+    "script",
+    "experiment",
+    "result",
+    "claim",
+    "figure",
+    "table",
+    "section"
+  ],
+  "critical_claim_contract": {
+    "required_upstream_types": [
+      "input",
+      "script",
+      "experiment",
+      "result"
+    ],
+    "input_sha256_required": true
+  },
+  "nodes": [],
+  "edges": []
+}

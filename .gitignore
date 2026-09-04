@@ -1,10 +1,12 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-tests/.work/*
+.idea/
+tests/.work/**
 !tests/.work/.gitkeep
 !tests/.work/**/
 !tests/.work/**/.gitkeep
-tests/.tmp/*
+tests/.tmp/**
 !tests/.tmp/.gitkeep
+tests/artifacts/
 *.tmp

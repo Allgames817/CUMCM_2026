@@ -1,1 +1,1 @@
-claim_id,subproblem,claim_text,claim_type,importance,evidence_files,figure_ids,table_ids,model_ids,equation_ids,assumption_ids,decision_ids,source_code,status,human_review_status
+claim_id,subproblem,claim_text,statement,claim_type,importance,value,unit,source_result,experiment_id,figure_id,table_id,evidence_files,figure_ids,table_ids,model_ids,equation_ids,assumption_ids,decision_ids,source_code,input_hash,status,human_review_status

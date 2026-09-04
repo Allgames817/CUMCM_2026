@@ -51,3 +51,20 @@ stateDiagram-v2
 | `RETROSPECTIVE` | retrospective Skill | submission manifest frozen |
 
 `workflow/state.json` is the machine-readable current state. Its `history` is append-only; `invalidated_artifacts` records downstream outputs requiring regeneration.
+
+## 74-hour contest overlay
+
+The state machine remains the source of artifact maturity. `workflow/contest_clock.json` is a separate time-risk overlay initialized by `scripts/init_contest.py`; it never promotes workflow state.
+
+- T+0–48h: baseline first, complete every question, then validate.
+- T+48h: freeze model architecture except P0 repairs; shift effort to validation, paper, and audit.
+- T+54h: freeze results except verified error corrections.
+- T+68h: content freeze.
+- T+70h: final audit.
+- T+72h: submission freeze. Until T+74h only export, packaging, open-file tests, upload, and submission checks are allowed.
+
+`scripts/contest_status.py` reports GREEN/YELLOW/RED schedule health and applies `workflow/rescue_plan.md`. Time pressure does not waive mathematical, evidence, AI-review, or compliance gates.
+
+## Experiment value control
+
+New experiments record a hypothesis, expected information gain, estimated runtime, and affected decision. After T+48h, low-value experiments are blocked by default. Three consecutive tuning attempts below the predeclared meaningful threshold stop further tuning; effort moves to validation, paper, and audit. Any override requires a recorded reason and does not itself validate the result.

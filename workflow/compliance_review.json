@@ -1,13 +1,15 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "official_rules_reviewed": true,
-  "reviewed_at": "2026-08-09T00:00:00+08:00",
-  "reviewed_by": "Codex bootstrap verification; human re-check still required before submission",
+  "reviewed_at": "2026-09-04T22:13:00+08:00",
+  "reviewed_by": "Round 2 automated retrieval; human re-check still required after problem release and before submission",
   "sources": [
     "https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html",
     "https://www.mcm.edu.cn/html_cn/node/4cd596519c9eb9fbd866398f6df0caa3.html",
-    "https://www.mcm.edu.cn/html_cn/node/eebcfb6dc37fd2de9603dc16026fdf01.html"
+    "https://www.mcm.edu.cn/html_cn/node/fef94648f2836ab6cc81586f4c38512b.html",
+    "https://www.mcm.edu.cn/"
   ],
-  "next_required_review": "Immediately before the contest and again after the problem release",
-  "notes": "The 2026 participation and format rules are current; the AI rule linked by the 2026 participation rules is the 2025 trial rule as of this review."
+  "next_required_review": "After problem release and immediately before submission; also check local competition-area and university requirements",
+  "manual_confirmation_required": true,
+  "notes": "The 2026 participation, paper-format, and AI-tool rules were retrieved from official pages. The 2026 AI rule took effect on 2026-09-01 and replaces inconsistent earlier provisions. Local-area and submission-system details remain a human responsibility."
 }

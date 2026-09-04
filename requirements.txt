@@ -1,1 +1,3 @@
-# Runtime scripts use only the Python standard library.
+# Core workflow scripts use the Python standard library.
+# Scientific figure generation requires matplotlib; linters remain usable without it.
+matplotlib>=3.8,<4
