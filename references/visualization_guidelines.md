@@ -1,6 +1,7 @@
 # Visualization guidelines
 
-Every figure must answer a question, support a claim, or reveal a diagnostic. Register it in `paper/figure_registry.csv` with source script and source data.
+Every figure must answer a question, support a claim, or reveal a diagnostic. Register it in `paper/figure_registry.csv` and `paper/figures.json` with source script and source data. Final manuscript figures are owned by `cumcm-visualization`; the evidence graph remains with `cumcm-paper-architect`.
+
 
 ## Prefer
 

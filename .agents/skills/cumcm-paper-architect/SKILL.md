@@ -11,13 +11,13 @@ Build the paper's claim-to-evidence structure before full prose. Treat the paper
 
 ## Inputs
 
-Require framed subproblems, selected models, executed results, experiment records, figures/tables, and decision IDs. Do not write an assertive abstract while core results remain unstable.
+Require framed subproblems, selected models, executed results, experiment records, figures/tables, and decision IDs. Do not write an assertive abstract while core results remain unstable. Consume Paper Patterns from [knowledge retrieval](../cumcm-knowledge-retrieval/SKILL.md) and registered figures from [visualization](../cumcm-visualization/SKILL.md). This skill remains owner of the manuscript evidence graph.
 
 ## Workflow
 
 1. Register each key claim with a stable claim ID.
 2. Link claim → evidence → figure/table → result file → code → model/equation → assumption → decision ID.
-3. Design the outline: abstract, restatement, analysis, assumptions, notation, preprocessing, model, solution, results, sensitivity/robustness, evaluation, conclusion, references, AI statement, appendices.
+3. Design the outline: abstract, restatement, analysis, assumptions, notation, preprocessing, model, solution, results, sensitivity/robustness, evaluation, conclusion, references, rule-required AI disclosure / statement if applicable under the verified current rule map, appendices.
 4. Create figure and table plans that answer specific questions and cite source data/scripts.
 5. Prefer generated values from `results/` and graphics from `figures/`; never retype key values without a provenance entry.
 6. On any model/result change, list affected claims, abstract values, prose, figures, tables, conclusions, and evaluation text.
@@ -28,7 +28,8 @@ Require framed subproblems, selected models, executed results, experiment record
 - Do not start full paper drafting until every core claim has sufficient evidence or is explicitly marked tentative.
 - Generate the abstract only after the core models and headline results are stable.
 - A visually attractive figure with no decision or evidence role should be removed.
-- Return to experiments for insufficient evidence, model design for invalid modeling, or this skill for broken provenance.
+- Return to [data-experiment](../cumcm-data-experiment/SKILL.md) for insufficient evidence, model design for invalid modeling, visualization for figure defects, or this skill for broken provenance.
+- After a stable draft, send the package to [reviewer](../cumcm-reviewer/SKILL.md). Do not treat reviewer comments as a substitute for independent audit.
 
 ## Outputs
 
@@ -40,4 +41,4 @@ Require every core claim and important number to resolve to existing evidence, a
 
 ## Progressive disclosure
 
-Read [references/evidence_contract.md](references/evidence_contract.md) to create registries. Read `references/visualization_guidelines.md` before finalizing figures.
+Read [references/evidence_contract.md](references/evidence_contract.md) to create registries. Read [visualization guidelines](../../../references/visualization_guidelines.md) and the visualization skill before finalizing manuscript figures. Use `scripts/check_evidence.py` after any model or result change.

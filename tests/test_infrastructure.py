@@ -43,7 +43,28 @@ def make_gate_project(root: Path) -> None:
     write(root / "audit/reproducibility_report.md")
     write(root / "audit/compliance_report.md")
     write(root / "audit/issues.json", "[]\n")
-    write(root / "logs/ai_usage.jsonl", "")
+    write(root / "logs/ai_usage.jsonl", json.dumps({
+        "timestamp": now, "tool": "test", "model": "fixture", "skill": "cumcm-audit-debug",
+        "purpose": "fixture", "stage": "AUDITED", "prompt_summary": "fixture",
+        "output_summary": "fixture", "human_review_status": "verified", "core_work": False,
+        "verification_method": "unit-test fixture",
+    }) + "\n")
+    snapshot_path = root / "compliance/source_snapshot/test_rules.txt"
+    write(snapshot_path, "TEST-ONLY official-host snapshot. NOT_FOR_COMPETITION_USE.\n")
+    write(root / "compliance/rules/current.json", json.dumps({
+        "snapshot_id": "TEST-SNAP",
+        "competition": "CUMCM",
+        "official_url": "https://www.mcm.edu.cn/rules",
+        "snapshot_path": "compliance/source_snapshot/test_rules.txt",
+        "content_hash": sha256_file(snapshot_path),
+        "retrieved_at": now,
+        "verified_at": now,
+        "verified_by": "test-human",
+        "source_ids": ["SRC-TEST"],
+        "human_review_status": "verified",
+        "phase": "pre_contest",
+        "requirements": [{"requirement_id": "R1", "anchor": "test", "interpretation": "test fixture only", "artifact_paths": ["paper/ai_usage_statement.md"]}],
+    }))
     write(root / "support_materials/AI工具使用详情.md")
     write(root / "support_materials/AI工具使用详情.pdf", "%PDF-1.4\n%%EOF\n", binary=True)
     write(root / "support_materials/manifest.md")

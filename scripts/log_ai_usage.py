@@ -34,22 +34,35 @@ def main() -> int:
     parser.add_argument("--core", action="store_true", help="Mark model/formula/algorithm/data/numeric/statistical core work")
     args = parser.parse_args()
 
+    adopted_map = {"yes": "accepted", "no": "rejected", "partial": "modified"}
+    timestamp = now_iso()
+    files_modified = csv_list(args.files_modified)
     record = {
-        "timestamp": now_iso(),
+        "interaction_id": f"ai_{timestamp.replace(':', '').replace('-', '')}",
+        "timestamp": timestamp,
         "tool": args.tool,
         "model": args.model,
+        "model_or_tool": f"{args.tool}/{args.model}",
         "skill": args.skill,
         "purpose": args.purpose,
+        "task": args.purpose,
         "stage": args.stage,
         "prompt_summary": args.prompt_summary,
+        "input_summary": args.prompt_summary,
         "output_summary": args.output_summary,
         "files_read": csv_list(args.files_read),
-        "files_modified": csv_list(args.files_modified),
+        "files_modified": files_modified,
+        "files_affected": files_modified,
         "ai_suggestion": args.ai_suggestion,
         "adopted": args.adopted,
+        "accepted_rejected_modified": adopted_map[args.adopted],
         "human_modification": args.human_modification,
+        "human_correction": args.human_modification,
         "verification_method": args.verification_method,
         "human_review_status": args.human_review_status,
+        "human_verified": args.human_review_status == "verified",
+        "decision_ids": [],
+        "notes": "",
         "core_work": args.core,
     }
     path = args.root.resolve() / "logs" / "ai_usage.jsonl"

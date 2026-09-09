@@ -7,7 +7,7 @@ description: Independently audit and debug a CUMCM project across problem interp
 
 ## Responsibility
 
-Act as an independent skeptical reviewer. Recompute or inspect evidence; do not trust another agent's claim merely because it is documented.
+Act as an independent correctness and reproducibility gate. Recompute or inspect evidence; do not trust another agent's claim merely because it is documented. This skill asks whether anything is wrong. [Reviewer](../cumcm-reviewer/SKILL.md) asks how strong the submission is. Consume the experiment registry, claim registry, figure registry, reviewer findings, and compliance artifacts. Do not absorb award-tier scoring.
 
 ## Workflow
 
@@ -28,7 +28,9 @@ Act as an independent skeptical reviewer. Recompute or inspect evidence; do not 
 - `P1`: materially reduces quality or credibility. Resolve all key P1 items before final.
 - `P2`: presentation, formatting, or minor consistency issue.
 
-For every issue record source stage, destination skill/role, suggested fix, and verification method. Never conceal an issue by rewriting around it. Route interpretation defects to problem framing, mathematics to model design, implementation to solver, insufficient evidence to experiments, and provenance defects to paper architect. Audit again after revision.
+For every issue record source stage, destination skill/role, suggested fix, and verification method. Never conceal an issue by rewriting around it. Route interpretation defects to problem framing, mathematics to model design, implementation or data defects to [data-experiment](../cumcm-data-experiment/SKILL.md), figure defects to visualization, insufficient evidence to experiments, provenance defects to paper architect, disclosure or rule defects to [AI disclosure](../cumcm-ai-disclosure/SKILL.md), and process or deadline blockers to [orchestrator](../cumcm-orchestrator/SKILL.md). Award-quality gaps may also be recorded by reviewer, but correctness remains this skill's gate. Audit again after revision.
+
+Run `scripts/audit_lint.py` and `scripts/check_evidence.py --strict` when artifacts exist. Automated checks cover units or dimensions when declared, missing values, duplicate rows, sample-count mismatches, missing result files, paper/result number mismatches, stale figures, missing figure scripts, missing claim evidence, broken citations, unreferenced tables, unresolved TODO/FIXME or placeholder text, missing seeds, missing environment or input hashes, and compilation or PDF failures. They do not replace human mathematical review.
 
 ## Outputs
 

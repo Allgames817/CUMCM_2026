@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review finding",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "dimension",
+    "strength",
+    "weakness",
+    "expected_award_impact",
+    "recommended_remediation",
+    "destination_skill",
+    "verification_method",
+    "evidence",
+    "severity",
+    "criterion_class",
+    "source_ids",
+    "status"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strength": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weakness": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_award_impact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommended_remediation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "severity": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "criterion_class": {
+      "enum": [
+        "OFFICIAL_CRITERION",
+        "DERIVED_REVIEW_HEURISTIC",
+        "INTERNAL_HEURISTIC"
+      ]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "enum": [
+        "open",
+        "in_progress",
+        "resolved",
+        "accepted_risk"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

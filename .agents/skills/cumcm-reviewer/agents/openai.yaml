@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Reviewer"
+  short_description: "Evaluate submission strength separately from audit"
+  default_prompt: "Use $cumcm-reviewer to judge how strong the current submission is."

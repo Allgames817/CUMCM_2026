@@ -1,1 +1,3 @@
-# Runtime scripts use only the Python standard library.
+# Runtime scripts use the Python standard library plus jsonschema for fail-closed contracts.
+jsonschema>=4.0
+

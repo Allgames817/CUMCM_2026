@@ -10,17 +10,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from check_integrity import check as check_integrity  # noqa: E402
 from final_gate import check_project  # noqa: E402
 
 
 REQUIRED_DIRS = [
     "problem", "data/raw", "data/processed", "models", "src", "experiments", "results",
     "figures", "paper", "references", "audit", "logs", "support_materials", "retrospective",
-    "knowledge", "workflow", ".agents/skills",
+    "knowledge", "workflow", ".agents/skills", "schemas", "review", "compliance", "configs",
 ]
 SKILLS = [
-    "cumcm-problem-framing", "cumcm-model-design", "cumcm-paper-architect",
-    "cumcm-audit-debug", "cumcm-retrospective",
+    "cumcm-problem-framing", "cumcm-knowledge-retrieval", "cumcm-model-design",
+    "cumcm-data-experiment", "cumcm-visualization", "cumcm-paper-architect",
+    "cumcm-reviewer", "cumcm-audit-debug", "cumcm-ai-disclosure",
+    "cumcm-orchestrator", "cumcm-retrospective",
 ]
 
 
@@ -55,6 +58,8 @@ def main() -> int:
                 failures.append(f"missing CSV columns in {rel}: {sorted(required - headers)}")
         except (OSError, StopIteration) as exc:
             failures.append(f"invalid CSV {rel}: {exc}")
+    integrity = check_integrity(ROOT)
+    failures.extend(f"integrity: {item}" for item in integrity)
     gate_results = check_project(ROOT)
     if all(item["status"] == "PASS" for item in gate_results):
         failures.append("unsafe bootstrap: final gate unexpectedly passes before a problem is registered")

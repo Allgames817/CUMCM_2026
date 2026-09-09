@@ -24,8 +24,8 @@ Explain what worked, failed, consumed time, or should be reused—using the actu
 
 - Never change an unfavorable result to make the retrospective cleaner.
 - Cite log entries, decision IDs, commits, or files for every important lesson.
-- Preserve provenance when promoting an asset into `knowledge/`.
-- Keep submission artifacts immutable; improvements belong in new knowledge assets.
+- Preserve provenance when promoting an asset into `knowledge/` with `scripts/knowledge.py` after human review. This skill remains the primary promotion path into the knowledge base.
+- Keep submission artifacts immutable; improvements belong in new knowledge assets. Never overwrite a frozen submission record.
 
 ## Outputs
 

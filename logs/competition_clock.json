@@ -1,0 +1,8 @@
+{
+  "competition_start": null,
+  "competition_deadline": null,
+  "timezone": "UNKNOWN",
+  "configured": false,
+  "mode": "NORMAL",
+  "note": "No official timestamps assumed. Configure with scripts/competition_clock.py configure --start --deadline."
+}

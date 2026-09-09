@@ -1,6 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "state": "INIT",
+  "mode": "NORMAL",
   "updated_at": null,
   "updated_by": "repository-bootstrap",
   "reason": "Infrastructure initialized; no contest problem has been framed.",

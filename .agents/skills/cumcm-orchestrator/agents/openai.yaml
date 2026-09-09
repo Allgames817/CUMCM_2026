@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Orchestrator"
+  short_description: "Coordinate stages, gates, and remaining time"
+  default_prompt: "Use $cumcm-orchestrator to read state and dispatch the owning specialist."

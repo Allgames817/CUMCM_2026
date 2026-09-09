@@ -29,7 +29,7 @@ def start(root: Path, problem_id: str, problem_files: list[Path], actor: str) ->
         "registered_at": timestamp,
         "registered_by": actor,
         "files": manifest_files,
-        "next_action": "Invoke $cumcm-problem-framing; do not select algorithms yet.",
+        "next_action": "Transition to PROBLEM_RECEIVED, then invoke $cumcm-problem-framing; do not select algorithms yet.",
     }
     write_json_atomic(root / "problem" / "source_manifest.json", manifest)
     state.update({

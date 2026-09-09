@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experiment",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "question_id",
+    "model_id",
+    "hypothesis",
+    "code_entrypoint",
+    "started_at",
+    "finished_at",
+    "notes",
+    "config",
+    "input_hashes",
+    "random_seed",
+    "environment",
+    "status",
+    "metrics",
+    "result_files",
+    "figure_candidates",
+    "decision_ids",
+    "command",
+    "output_hashes",
+    "code_hashes",
+    "role",
+    "return_code"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_entrypoint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finished_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config": {
+      "type": "object"
+    },
+    "input_hashes": {
+      "type": "object"
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "running",
+        "succeeded",
+        "failed",
+        "unavailable"
+      ]
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "result_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "figure_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "output_hashes": {
+      "type": "object"
+    },
+    "code_hashes": {
+      "type": "object"
+    },
+    "role": {
+      "enum": [
+        "baseline",
+        "main",
+        "backup",
+        "validation",
+        "sensitivity",
+        "robustness",
+        "ablation",
+        "diagnostic"
+      ]
+    },
+    "return_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

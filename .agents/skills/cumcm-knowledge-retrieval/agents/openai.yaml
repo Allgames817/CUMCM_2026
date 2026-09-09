@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM Knowledge Retrieval"
+  short_description: "Retrieve sourced theory and patterns without copying solutions"
+  default_prompt: "Use $cumcm-knowledge-retrieval to retrieve source-backed cards for the framed mechanism."

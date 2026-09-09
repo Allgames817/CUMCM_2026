@@ -24,11 +24,16 @@ def check(root: Path) -> tuple[list[str], int]:
                 hashes = json.loads(row.get("dataset_hash") or "{}")
                 outputs = json.loads(row.get("output_files") or "[]")
                 command = json.loads(row.get("command") or "[]")
+                environment = json.loads(row.get("environment") or "{}")
             except json.JSONDecodeError as exc:
                 problems.append(f"{experiment_id}: invalid JSON in log ({exc})")
                 continue
             if not command:
                 problems.append(f"{experiment_id}: reproduction command is empty")
+            if row.get("environment") in (None, ""):
+                problems.append(f"{experiment_id}: environment was not recorded")
+            elif environment and not isinstance(environment, dict):
+                problems.append(f"{experiment_id}: environment must be a JSON object")
             for rel, expected in hashes.items():
                 path = root / rel
                 if not path.is_file():
@@ -39,6 +44,9 @@ def check(root: Path) -> tuple[list[str], int]:
                 rel = item.get("path") if isinstance(item, dict) else str(item)
                 if rel and not (root / rel).exists():
                     problems.append(f"{experiment_id}: output missing: {rel}")
+                expected = item.get("sha256") if isinstance(item, dict) else None
+                if rel and expected and (root / rel).is_file() and sha256_file(root / rel) != expected:
+                    problems.append(f"{experiment_id}: output hash changed: {rel}")
     if successful == 0:
         problems.append("no successful experiment is recorded")
     return problems, successful

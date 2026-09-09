@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUMCM AI Disclosure"
+  short_description: "Build disclosure from real logs and verified rules"
+  default_prompt: "Use $cumcm-ai-disclosure to draft disclosure from actual logs only."

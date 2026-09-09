@@ -8,3 +8,12 @@ tests/.work/*
 tests/.tmp/*
 !tests/.tmp/.gitkeep
 *.tmp
+
+# IDE
+.idea/
+
+# Local-only heavy content: raw PDF library and filled knowledge
+# (already-tracked placeholders / remote catalogs stay in git history)
+corpus/
+knowledge/
+*.pdf

@@ -31,6 +31,10 @@ Read the problem statement, all attachments, data descriptions, and current offi
 - Stop and report missing/unreadable attachments when they prevent a defensible specification.
 - Return to this skill when an audit shows question mismatch, omitted subproblems, or an unsupported interpretation.
 
+## Routing
+
+After the framing gate passes, send the approved mechanism and mathematical structure to [knowledge retrieval](../cumcm-knowledge-retrieval/SKILL.md), then [model design](../cumcm-model-design/SKILL.md). Do not select or implement an algorithm here. Human review is required for the final problem interpretation. Process and deadline questions go to [orchestrator](../cumcm-orchestrator/SKILL.md).
+
 ## Outputs
 
 Create or update:

@@ -1,6 +1,7 @@
 # CUMCM 2026 compliance cache
 
-> Verification status: official pages checked on 2026-08-09 (Asia/Shanghai). Re-check immediately before the contest and after problem release. **Official current rules override this cache.**
+> Verification status: official pages checked on 2026-08-09 (Asia/Shanghai). This file is a **historical cache**, not a verified current official snapshot. Re-check immediately before the contest and after problem release. Load authentic pages into `compliance/source_snapshot/` and record `compliance/rules/current.json` before any compliance claim. **Official current rules override this cache.**
+
 
 ## Official sources
 

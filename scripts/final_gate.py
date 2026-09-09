@@ -10,7 +10,9 @@ from typing import Any
 
 from check_ai_review import find_pending
 from check_reproducibility import check as check_reproducibility
-from project_lib import ROOT, load_json, now_iso, write_json_atomic
+from generate_ai_disclosure import snapshot_ok
+from project_lib import ROOT, load_json, now_iso, read_jsonl, write_json_atomic
+from update_state import PRE_FINAL, canonicalize
 
 
 REQUIRED_ATTESTATIONS = (
@@ -61,7 +63,8 @@ def check_project(root: Path) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     config = load_json(root / "workflow" / "final_gate_config.json", {}) or {}
     state = load_json(root / "workflow" / "state.json", {}) or {}
-    add(results, "state.audit", state.get("state") == "AUDITING", f"Current state is {state.get('state')!r}; FINAL promotion requires AUDITING.", "workflow/state.json")
+    add(results, "state.audit", canonicalize(state.get("state")) in PRE_FINAL, f"Current state is {state.get('state')!r}; FINAL promotion requires AUDITED or COMPLIANCE_READY.", "workflow/state.json")
+    add(results, "state.stale", not state.get("invalidated_artifacts"), f"Invalidated artifacts: {state.get('invalidated_artifacts')}", "workflow/state.json")
 
     subproblems = state.get("subproblems", {})
     if config.get("require_registered_subproblems", True):
@@ -149,7 +152,16 @@ def check_project(root: Path) -> list[dict[str, Any]]:
     except (TypeError, ValueError):
         age_days = None
         review_ok = False
-    add(results, "compliance.current", review_ok, f"Official rule review age in days: {age_days}", "workflow/compliance_review.json")
+    snapshot_valid, snapshot_message, snapshot = snapshot_ok(root)
+    add(results, "compliance.snapshot", snapshot_valid, snapshot_message, "compliance/rules/current.json")
+    add(results, "compliance.current", review_ok and snapshot_valid, f"Official rule review age in days: {age_days}; snapshot={snapshot_message}", "workflow/compliance_review.json")
+    log_path = root / "logs" / "ai_usage.jsonl"
+    has_logs = log_path.is_file() and any(True for _ in read_jsonl(log_path))
+    disclosure = root / "support_materials" / "AI工具使用详情.md"
+    disclosure_ok = has_logs or not disclosure.is_file() or "占位" in disclosure.read_text(encoding="utf-8")
+    add(results, "disclosure.authentic", disclosure_ok, "Disclosure must come from actual AI logs, not an empty or missing log.", "logs/ai_usage.jsonl")
+    if snapshot is not None:
+        add(results, "compliance.requirements", bool(snapshot.get("requirements")), "Verified snapshot must map at least one requirement to artifact paths.", "compliance/rules/current.json")
 
     documents = config.get("final_documents", [])
     if not documents:

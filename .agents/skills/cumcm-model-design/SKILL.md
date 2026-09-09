@@ -11,7 +11,7 @@ Translate the approved problem specification into testable models. Do not presen
 
 ## Inputs
 
-Require `problem/problem_spec.md`, variables, data requirements, risks, and relevant data profiling. Stop if framing is incomplete enough to change the model class.
+Require `problem/problem_spec.md`, variables, data requirements, risks, and relevant data profiling. Stop if framing is incomplete enough to change the model class. Retrieve relevant Theory Cards through [knowledge retrieval](../cumcm-knowledge-retrieval/SKILL.md). Cards justify why a family may fit; they are not a keyword-to-algorithm dictionary. Mathematical selection remains this skill's responsibility.
 
 ## Workflow
 
@@ -33,7 +33,7 @@ Require `problem/problem_spec.md`, variables, data requirements, risks, and rele
 
 ## Outputs
 
-Create `models/qN_model.md`, `models/model_selection_matrix.md`, and `experiments/experiment_plan.md` using [references/model_design_contract.md](references/model_design_contract.md).
+Create `models/qN_model.md`, `models/model_selection_matrix.md`, and `experiments/experiment_plan.md` using [references/model_design_contract.md](references/model_design_contract.md). Route approved executable specifications to [data-experiment](../cumcm-data-experiment/SKILL.md). Do not treat an unrun comparison as a result.
 
 ## Quality gate
 
