@@ -1,3 +1,4 @@
 # Runtime scripts use the Python standard library plus jsonschema for fail-closed contracts.
+# Scientific figure generation requires matplotlib; linters remain usable without it.
 jsonschema>=4.0
-
+matplotlib>=3.8,<4

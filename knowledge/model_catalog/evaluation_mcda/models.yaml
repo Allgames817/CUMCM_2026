@@ -1,0 +1,836 @@
+{
+  "family": "evaluation_mcda",
+  "models": [
+    {
+      "id": "principal_component_analysis",
+      "name": "Principal Component Analysis",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "dimension_reduction",
+        "correlated_numeric_indicators"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, dimension_reduction, correlated_numeric_indicators is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Observations should comfortably exceed variables; assess loading stability.",
+      "strengths": [
+        "Directly represents the evaluation, dimension_reduction, correlated_numeric_indicators structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Mechanically stacking AHP + entropy weight + TOPSIS + grey relation without a mathematical need.",
+        "Treating maximum variance as importance or causal effect."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, dimension_reduction, correlated_numeric_indicators and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, dimension_reduction, correlated_numeric_indicators structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "entropy_weight",
+      "name": "Entropy Weight",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "objective_dispersion_weights"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, objective_dispersion_weights is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough comparable alternatives for dispersion estimates to be stable.",
+      "strengths": [
+        "Directly represents the evaluation, objective_dispersion_weights structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Mechanically stacking AHP + entropy weight + TOPSIS + grey relation without a mathematical need.",
+        "Calling dispersion-derived weights objective importance or policy preference."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, objective_dispersion_weights and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, objective_dispersion_weights structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "topsis",
+      "name": "TOPSIS",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "distance_to_ideal"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, distance_to_ideal is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough alternatives for meaningful comparison; no universal minimum.",
+      "strengths": [
+        "Directly represents the evaluation, distance_to_ideal structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Mechanically stacking AHP + entropy weight + TOPSIS + grey relation without a mathematical need.",
+        "Reporting a ranking without normalization, direction, weight, and rank-sensitivity checks."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, distance_to_ideal and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, distance_to_ideal structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "analytic_hierarchy_process",
+      "name": "Analytic Hierarchy Process",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "elicited_preferences",
+        "hierarchy"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, elicited_preferences, hierarchy is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Requires knowledgeable judgments rather than a statistical sample size.",
+      "strengths": [
+        "Directly represents the evaluation, elicited_preferences, hierarchy structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Mechanically stacking AHP + entropy weight + TOPSIS + grey relation without a mathematical need.",
+        "Inventing pairwise judgments or ignoring the consistency ratio."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, elicited_preferences, hierarchy and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, elicited_preferences, hierarchy structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "critic",
+      "name": "CRITIC",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "contrast_correlation_weights"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, contrast_correlation_weights is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough alternatives to estimate variability and inter-indicator correlation.",
+      "strengths": [
+        "Directly represents the evaluation, contrast_correlation_weights structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, contrast_correlation_weights and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, contrast_correlation_weights structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "grey_relational_analysis",
+      "name": "Grey Relational Analysis",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "small_sample",
+        "sequence_similarity"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, small_sample, sequence_similarity is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Can use small samples, but normalization and resolution sensitivity must be shown.",
+      "strengths": [
+        "Directly represents the evaluation, small_sample, sequence_similarity structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, small_sample, sequence_similarity and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, small_sample, sequence_similarity structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "fuzzy_comprehensive_evaluation",
+      "name": "Fuzzy Comprehensive Evaluation",
+      "family": "evaluation_mcda",
+      "task_types": [
+        "evaluation",
+        "ranking"
+      ],
+      "problem_structure": [
+        "evaluation",
+        "fuzzy_membership",
+        "qualitative_quantitative"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure evaluation, fuzzy_membership, qualitative_quantitative is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Requires defensible membership evidence and enough expert/data support.",
+      "strengths": [
+        "Directly represents the evaluation, fuzzy_membership, qualitative_quantitative structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports evaluation, fuzzy_membership, qualitative_quantitative and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required evaluation, fuzzy_membership, qualitative_quantitative structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    }
+  ]
+}

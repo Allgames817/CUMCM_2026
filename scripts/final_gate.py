@@ -8,9 +8,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from check_ai_review import find_pending
+from check_ai_review import find_manual_confirmations, find_pending
 from check_reproducibility import check as check_reproducibility
+from evidence_check import check_evidence_graph
 from generate_ai_disclosure import snapshot_ok
+from paper_lint import lint_paper
+from plot_lint import lint_figures
 from project_lib import ROOT, load_json, now_iso, read_jsonl, write_json_atomic
 from update_state import PRE_FINAL, canonicalize
 
@@ -28,9 +31,41 @@ REQUIRED_ATTESTATIONS = (
     "current_format_verified",
 )
 
+GATES = (
+    "MODEL_GATE",
+    "RESULT_GATE",
+    "PAPER_GATE",
+    "REPRODUCIBILITY_GATE",
+    "AI_GATE",
+    "COMPLIANCE_GATE",
+    "SUBMISSION_GATE",
+)
 
-def add(results: list[dict[str, Any]], check_id: str, passed: bool, message: str, evidence: str | None = None) -> None:
-    results.append({"check_id": check_id, "status": "PASS" if passed else "FAIL", "message": message, "evidence": evidence})
+
+def gate_for(check_id: str) -> str:
+    if check_id.startswith(("problem.", "state.")):
+        return "MODEL_GATE"
+    if check_id.startswith(("claims.", "evidence.")):
+        return "RESULT_GATE"
+    if check_id.startswith(("paper.", "figures.", "references.", "audit.")):
+        return "PAPER_GATE"
+    if check_id.startswith(("reproducibility", "attestation.all_code", "attestation.key_results")):
+        return "REPRODUCIBILITY_GATE"
+    if check_id.startswith(("ai.", "support.paper/ai_usage", "support.support_materials/AI")):
+        return "AI_GATE"
+    if check_id.startswith(("compliance.", "attestation.identity", "attestation.current_format")):
+        return "COMPLIANCE_GATE"
+    return "SUBMISSION_GATE"
+
+
+def add(results: list[dict[str, Any]], check_id: str, passed: bool, message: str, evidence: str | None = None, gate: str | None = None) -> None:
+    results.append({
+        "gate": gate or gate_for(check_id),
+        "check_id": check_id,
+        "status": "PASS" if passed else "FAIL",
+        "message": message,
+        "evidence": evidence,
+    })
 
 
 def parse_paths(value: str | None) -> list[str]:
@@ -89,6 +124,15 @@ def check_project(root: Path) -> list[dict[str, Any]]:
     pending, ai_errors = find_pending(root / "logs" / "ai_usage.jsonl")
     add(results, "ai.log", not ai_errors, f"AI log errors: {ai_errors}", "logs/ai_usage.jsonl")
     add(results, "ai.pending", not pending, f"Pending core AI reviews: {pending}", "logs/ai_usage.jsonl")
+    confirmations = find_manual_confirmations(root / "logs" / "ai_usage.jsonl")
+    add(
+        results,
+        "ai.model_confirmation",
+        True,
+        f"NEEDS_MANUAL_CONFIRMATION: {confirmations}" if confirmations else "No unknown AI model/version confirmations detected.",
+        "logs/ai_usage.jsonl",
+        "AI_GATE",
+    )
 
     claims = read_csv(root / "paper" / "claim_registry.csv")
     core_claims = [row for row in claims if row.get("importance", "").lower() in {"core", "key", "critical"}]
@@ -113,6 +157,39 @@ def check_project(root: Path) -> list[dict[str, Any]]:
             if not rel or not (root / rel).is_file():
                 figure_errors.append(f"{row.get('figure_id', 'UNKNOWN')}: invalid {column}={rel!r}")
     add(results, "figures.sources", not figure_errors, f"Figure source errors: {figure_errors}", "paper/figure_registry.csv")
+
+    if config.get("round2_lints_required", False):
+        paper_issues = lint_paper(root)
+        paper_blocking = [item for item in paper_issues if item.get("severity") == "ERROR"]
+        add(
+            results,
+            "paper.lint",
+            not paper_blocking,
+            f"Blocking paper-lint issues: {[item.get('code') for item in paper_blocking]}",
+            "scripts/paper_lint.py",
+            "PAPER_GATE",
+        )
+        if config.get("require_plot_lint", True):
+            plot_issues = lint_figures(root)
+            plot_blocking = [item for item in plot_issues if item.get("severity") == "ERROR"]
+            add(
+                results,
+                "paper.plot_lint",
+                not plot_blocking,
+                f"Blocking plot-lint issues: {[item.get('code') for item in plot_blocking]}",
+                "scripts/plot_lint.py",
+                "PAPER_GATE",
+            )
+        if config.get("require_evidence_graph", True):
+            evidence_issues = check_evidence_graph(root)
+            add(
+                results,
+                "evidence.graph",
+                not evidence_issues,
+                f"Evidence-graph issues: {[item.get('code') for item in evidence_issues]}",
+                "paper/evidence_graph.json",
+                "RESULT_GATE",
+            )
 
     references = read_csv(root / "paper" / "reference_registry.csv")
     reference_errors: list[str] = []
@@ -171,17 +248,38 @@ def check_project(root: Path) -> list[dict[str, Any]]:
         valid, detail = valid_document(path)
         within_size = path.is_file() and path.stat().st_size <= int(config.get("max_final_document_bytes", 20971520))
         add(results, f"document.{rel}", valid and within_size, f"{detail}; within size limit={within_size}", rel)
+    archives = config.get("support_archives")
+    if archives is not None and not archives:
+        add(results, "submission.archive_configured", False, "No support ZIP/RAR archive is configured.", "workflow/final_gate_config.json")
+    for rel in archives or []:
+        path = root / rel
+        suffix_ok = path.suffix.lower() in {".zip", ".rar"}
+        within_size = path.is_file() and path.stat().st_size <= int(config.get("max_support_archive_bytes", 20971520))
+        archive_ok = path.is_file() and suffix_ok
+        if archive_ok and path.suffix.lower() == ".zip":
+            try:
+                with zipfile.ZipFile(path) as archive:
+                    archive_ok = archive.testzip() is None
+            except (OSError, zipfile.BadZipFile):
+                archive_ok = False
+        add(results, f"submission.archive.{rel}", archive_ok and within_size, f"archive readable={archive_ok}; within size limit={within_size}", rel)
     return results
 
 
 def write_report(root: Path, results: list[dict[str, Any]]) -> None:
     passed = all(item["status"] == "PASS" for item in results)
-    payload = {"checked_at": now_iso(), "final_gate": "PASS" if passed else "FAIL", "checks": results}
+    gate_status = {
+        gate: ("PASS" if all(item["status"] == "PASS" for item in results if item["gate"] == gate) else "FAIL")
+        for gate in GATES
+    }
+    payload = {"checked_at": now_iso(), "final_gate": "PASS" if passed else "FAIL", "gates": gate_status, "checks": results}
     write_json_atomic(root / "audit" / "final_gate_report.json", payload)
-    lines = ["# Final gate report", "", f"- Checked: {payload['checked_at']}", f"- FINAL_GATE: **{payload['final_gate']}**", "", "| Status | Check | Message |", "|---|---|---|"]
+    lines = ["# Final gate report", "", f"- Checked: {payload['checked_at']}", f"- FINAL_GATE: **{payload['final_gate']}**", ""]
+    lines.extend(f"- {gate}: **{status}**" for gate, status in gate_status.items())
+    lines.extend(["", "| Gate | Status | Check | Message |", "|---|---|---|---|"])
     for item in results:
         message = str(item["message"]).replace("|", "\\|").replace("\n", " ")
-        lines.append(f"| {item['status']} | `{item['check_id']}` | {message} |")
+        lines.append(f"| {item['gate']} | {item['status']} | `{item['check_id']}` | {message} |")
     (root / "audit").mkdir(parents=True, exist_ok=True)
     (root / "audit" / "final_gate_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

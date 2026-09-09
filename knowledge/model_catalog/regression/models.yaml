@@ -1,0 +1,1064 @@
+{
+  "family": "regression",
+  "models": [
+    {
+      "id": "linear_regression",
+      "name": "Linear Regression",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear",
+        "continuous_target"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear, continuous_target is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Prefer n substantially larger than the number of estimated coefficients.",
+      "strengths": [
+        "Directly represents the linear, continuous_target structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear, continuous_target and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear, continuous_target structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "polynomial_regression",
+      "name": "Polynomial Regression",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "nonlinear",
+        "continuous_target",
+        "smooth"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure nonlinear, continuous_target, smooth is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough coverage across the predictor range for every fitted term.",
+      "strengths": [
+        "Directly represents the nonlinear, continuous_target, smooth structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports nonlinear, continuous_target, smooth and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required nonlinear, continuous_target, smooth structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "ridge",
+      "name": "Ridge",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear",
+        "continuous_target",
+        "multicollinearity"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear, continuous_target, multicollinearity is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Small-to-medium samples are possible with leakage-safe tuning.",
+      "strengths": [
+        "Directly represents the linear, continuous_target, multicollinearity structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear, continuous_target, multicollinearity and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear, continuous_target, multicollinearity structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "lasso",
+      "name": "Lasso",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear",
+        "continuous_target",
+        "sparse_features"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear, continuous_target, sparse_features is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough observations for stable feature selection; assess selection stability.",
+      "strengths": [
+        "Directly represents the linear, continuous_target, sparse_features structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear, continuous_target, sparse_features and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear, continuous_target, sparse_features structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "elastic_net",
+      "name": "Elastic Net",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear",
+        "continuous_target",
+        "sparse_correlated_features"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear, continuous_target, sparse_correlated_features is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough observations for two regularization parameters to be tuned.",
+      "strengths": [
+        "Directly represents the linear, continuous_target, sparse_correlated_features structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear, continuous_target, sparse_correlated_features and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear, continuous_target, sparse_correlated_features structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear_boundary",
+        "categorical_target",
+        "probability"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear_boundary, categorical_target, probability is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Adequate events per effective parameter and representation in every class.",
+      "strengths": [
+        "Directly represents the linear_boundary, categorical_target, probability structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear_boundary, categorical_target, probability and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear_boundary, categorical_target, probability structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "generalized_linear_model",
+      "name": "Generalized Linear Model",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "linear_predictor",
+        "non_gaussian_target"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure linear_predictor, non_gaussian_target is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Adequate observations for the selected response distribution and link.",
+      "strengths": [
+        "Directly represents the linear_predictor, non_gaussian_target structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports linear_predictor, non_gaussian_target and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required linear_predictor, non_gaussian_target structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "robust_regression",
+      "name": "Robust Regression",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "continuous_target",
+        "outliers",
+        "linear"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure continuous_target, outliers, linear is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough uncontaminated observations to identify the central relationship.",
+      "strengths": [
+        "Directly represents the continuous_target, outliers, linear structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports continuous_target, outliers, linear and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required continuous_target, outliers, linear structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "quantile_regression",
+      "name": "Quantile Regression",
+      "family": "regression",
+      "task_types": [
+        "regression",
+        "prediction"
+      ],
+      "problem_structure": [
+        "continuous_target",
+        "conditional_quantile"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure continuous_target, conditional_quantile is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Larger samples are needed for extreme quantiles and many predictors.",
+      "strengths": [
+        "Directly represents the continuous_target, conditional_quantile structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports continuous_target, conditional_quantile and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required continuous_target, conditional_quantile structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    }
+  ]
+}

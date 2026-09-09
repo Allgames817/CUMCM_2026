@@ -1,0 +1,1185 @@
+{
+  "family": "time_series",
+  "models": [
+    {
+      "id": "moving_average",
+      "name": "Moving Average",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "local_level"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, local_level is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "At least several windows; window length must be small relative to history.",
+      "strengths": [
+        "Directly represents the time_ordered, local_level structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, local_level and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, local_level structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "exponential_smoothing",
+      "name": "Exponential Smoothing",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "level_trend_seasonality"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, level_trend_seasonality is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Several trend/seasonal cycles when those components are estimated.",
+      "strengths": [
+        "Directly represents the time_ordered, level_trend_seasonality structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, level_trend_seasonality and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, level_trend_seasonality structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "arima",
+      "name": "ARIMA",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "autocorrelation",
+        "univariate"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, autocorrelation, univariate is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough ordered observations to estimate lags and backtest by horizon.",
+      "strengths": [
+        "Directly represents the time_ordered, autocorrelation, univariate structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, autocorrelation, univariate and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, autocorrelation, univariate structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "sarima",
+      "name": "SARIMA",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "autocorrelation",
+        "seasonal"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, autocorrelation, seasonal is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Prefer multiple complete seasonal cycles.",
+      "strengths": [
+        "Directly represents the time_ordered, autocorrelation, seasonal structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, autocorrelation, seasonal and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, autocorrelation, seasonal structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "var",
+      "name": "VAR",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "multivariate",
+        "lagged_interactions"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, multivariate, lagged_interactions is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Large relative to variables times lags; otherwise regularize or simplify.",
+      "strengths": [
+        "Directly represents the time_ordered, multivariate, lagged_interactions structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, multivariate, lagged_interactions and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, multivariate, lagged_interactions structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "state_space",
+      "name": "State Space",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "latent_state",
+        "dynamic"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, latent_state, dynamic is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough time points to identify latent dynamics and observation noise.",
+      "strengths": [
+        "Directly represents the time_ordered, latent_state, dynamic structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, latent_state, dynamic and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, latent_state, dynamic structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "kalman_filter",
+      "name": "Kalman Filter",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "latent_state",
+        "online_update",
+        "linear_gaussian"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, latent_state, online_update, linear_gaussian is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Enough observations or prior information to estimate system/noise matrices.",
+      "strengths": [
+        "Directly represents the time_ordered, latent_state, online_update, linear_gaussian structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, latent_state, online_update, linear_gaussian and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, latent_state, online_update, linear_gaussian structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "prophet_style_decomposable_model",
+      "name": "Prophet-style Decomposable Model",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "trend_seasonality_events"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, trend_seasonality_events is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Multiple cycles and defensible event/holiday information.",
+      "strengths": [
+        "Directly represents the time_ordered, trend_seasonality_events structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, trend_seasonality_events and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, trend_seasonality_events structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "tree_based_forecasting",
+      "name": "Tree-based Forecasting",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "nonlinear",
+        "tabular_lags"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, nonlinear, tabular_lags is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Moderate-to-large history after lag construction and rolling validation.",
+      "strengths": [
+        "Directly represents the time_ordered, nonlinear, tabular_lags structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, nonlinear, tabular_lags and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, nonlinear, tabular_lags structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "sequence_model",
+      "name": "Sequence Model",
+      "family": "time_series",
+      "task_types": [
+        "forecasting",
+        "time_series"
+      ],
+      "problem_structure": [
+        "time_ordered",
+        "nonlinear",
+        "long_sequence"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "estimates, predictions, states, scores, or transformed data with diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure time_ordered, nonlinear, long_sequence is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Large sequence data with a demonstrated advantage over simple temporal baselines.",
+      "strengths": [
+        "Directly represents the time_ordered, nonlinear, long_sequence structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Using a neural model on a small sample without beating simple leakage-safe baselines."
+      ],
+      "when_to_use": [
+        "Use when evidence supports time_ordered, nonlinear, long_sequence and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required time_ordered, nonlinear, long_sequence structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable.",
+        "Do not use as first choice for small data, high interpretability needs, or low compute budgets."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": true
+      }
+    }
+  ]
+}

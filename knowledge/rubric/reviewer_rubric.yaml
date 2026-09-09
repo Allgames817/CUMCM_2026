@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "INTERNAL",
+  "official": false,
+  "title": "CUMCM Internal Reviewer Rubric",
+  "disclaimer": "INTERNAL / 非官方：本量表仅供团队自检，不代表全国大学生数学建模竞赛组委会评分标准。",
+  "independence_note": "A/B/C 是三个确定性的独立评分通道与检查视角，不代表三个 AI 人格，也不声称具有真实独立推理。",
+  "total_points": 100,
+  "categories": {
+    "A": {"name": "Problem Understanding & Abstraction", "points": 8},
+    "B": {"name": "Assumptions & Problem Formulation", "points": 10},
+    "C": {"name": "Mathematical Model Quality", "points": 20},
+    "D": {"name": "Computation & Implementation", "points": 12},
+    "E": {"name": "Validation & Robustness", "points": 15},
+    "F": {"name": "Results & Interpretation", "points": 10},
+    "G": {"name": "Innovation", "points": 10},
+    "H": {"name": "Paper Structure & Communication", "points": 7},
+    "I": {"name": "Reproducibility", "points": 4},
+    "J": {"name": "Compliance", "points": 4}
+  },
+  "severity_deductions": {"P0": 100, "P1": 6, "P2": 2},
+  "hard_veto": {
+    "severity": "P0",
+    "enabled": true,
+    "rule": "任何未解决 P0 均触发 HARD_VETO；总分不得覆盖否决。",
+    "examples": [
+      "没有回答某一道关键问题",
+      "核心公式明显错误",
+      "代码和论文结果不一致",
+      "伪造数据或文献",
+      "主要结论无法复现",
+      "使用未来信息造成 data leakage",
+      "核心优化方案违反题目约束",
+      "论文含身份信息",
+      "AI 使用违规",
+      "支撑材料缺失关键源代码"
+    ]
+  },
+  "reviewers": {
+    "A": {"label": "Mathematical Reviewer", "focus": ["B", "C", "D"]},
+    "B": {"label": "Empirical Reviewer", "focus": ["D", "E", "F", "I"]},
+    "C": {"label": "Competition Reviewer", "focus": ["A", "G", "H", "J"]}
+  },
+  "modes": {
+    "FAST_SCREEN": {"description": "快速扫描显式 P0/P1、结构缺失与登记表风险", "scan_limit_bytes": 1000000},
+    "DEEP_REVIEW": {"description": "完整读取可读文本和 JSON 登记表并逐项评分", "scan_limit_bytes": 10000000},
+    "RED_TEAM": {"description": "在深审基础上按最不利解释检查数学、证据和合规硬伤", "scan_limit_bytes": 20000000}
+  },
+  "disagreement_threshold": 12,
+  "disagreement_code": "REVIEW_DISAGREEMENT",
+  "output_files": [
+    "audit/reviewer_A.md",
+    "audit/reviewer_B.md",
+    "audit/reviewer_C.md",
+    "audit/reviewer_consensus.md"
+  ]
+}

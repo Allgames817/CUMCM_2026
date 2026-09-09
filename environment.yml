@@ -4,6 +4,7 @@ channels:
 dependencies:
   - python>=3.11,<3.14
   - jsonschema>=4.0
+  - matplotlib>=3.8,<4
   - pymupdf>=1.24
   # OCR fallback for scanned / image-only PDFs (optional at runtime; enable with --ocr)
   - tesseract>=5.0

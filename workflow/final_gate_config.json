@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "require_registered_subproblems": true,
   "allowed_subproblem_status": "answered",
   "require_core_claims": true,
@@ -9,8 +9,16 @@
     "support_materials/AI工具使用详情.md",
     "support_materials/AI工具使用详情.pdf",
     "support_materials/manifest.md",
-    "paper/ai_usage_statement.md"
+    "paper/ai_usage_statement.md",
+    "paper/ai_usage_declaration.md"
   ],
   "final_documents": [],
-  "max_final_document_bytes": 20971520
+  "max_final_document_bytes": 20971520,
+  "support_archives": [],
+  "max_support_archive_bytes": 20971520,
+  "round2_lints_required": true,
+  "require_evidence_graph": true,
+  "require_plot_lint": true,
+  "official_body_page_limit": 30,
+  "submission_freeze_hour": 72
 }

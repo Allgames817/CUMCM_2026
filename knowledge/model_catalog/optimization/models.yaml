@@ -1,0 +1,1553 @@
+{
+  "family": "optimization",
+  "models": [
+    {
+      "id": "linear_programming",
+      "name": "Linear Programming",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "linear_objective",
+        "continuous_decisions",
+        "linear_constraints"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, linear_objective, continuous_decisions, linear_constraints is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; all coefficients and constraints must be specified.",
+      "strengths": [
+        "Directly represents the optimization, linear_objective, continuous_decisions, linear_constraints structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, linear_objective, continuous_decisions, linear_constraints and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, linear_objective, continuous_decisions, linear_constraints structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "integer_programming",
+      "name": "Integer Programming",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "linear_objective",
+        "integer_decisions",
+        "linear_constraints"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, linear_objective, integer_decisions, linear_constraints is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; tractability depends on decision count and formulation.",
+      "strengths": [
+        "Directly represents the optimization, linear_objective, integer_decisions, linear_constraints structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, linear_objective, integer_decisions, linear_constraints and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, linear_objective, integer_decisions, linear_constraints structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "mixed_integer_programming",
+      "name": "Mixed Integer Programming",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "linear_objective",
+        "mixed_decisions",
+        "linear_constraints"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, linear_objective, mixed_decisions, linear_constraints is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; benchmark formulation scale and optimality gap.",
+      "strengths": [
+        "Directly represents the optimization, linear_objective, mixed_decisions, linear_constraints structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, linear_objective, mixed_decisions, linear_constraints and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, linear_objective, mixed_decisions, linear_constraints structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "nonlinear_programming",
+      "name": "Nonlinear Programming",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "nonlinear_objective_or_constraints",
+        "continuous_decisions"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, nonlinear_objective_or_constraints, continuous_decisions is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; parameter estimates still require adequate evidence.",
+      "strengths": [
+        "Directly represents the optimization, nonlinear_objective_or_constraints, continuous_decisions structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, nonlinear_objective_or_constraints, continuous_decisions and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, nonlinear_objective_or_constraints, continuous_decisions structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "dynamic_programming",
+      "name": "Dynamic Programming",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "sequential_decisions",
+        "optimal_substructure"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, sequential_decisions, optimal_substructure is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; state/action space must be computationally manageable.",
+      "strengths": [
+        "Directly represents the optimization, sequential_decisions, optimal_substructure structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, sequential_decisions, optimal_substructure and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, sequential_decisions, optimal_substructure structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "network_flow",
+      "name": "Network Flow",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "graph",
+        "flow_conservation"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, graph, flow_conservation is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; requires defensible network capacities/costs.",
+      "strengths": [
+        "Directly represents the optimization, graph, flow_conservation structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, graph, flow_conservation and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, graph, flow_conservation structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "assignment",
+      "name": "Assignment",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "bipartite_matching",
+        "one_to_one"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, bipartite_matching, one_to_one is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; requires a complete feasible cost/benefit matrix.",
+      "strengths": [
+        "Directly represents the optimization, bipartite_matching, one_to_one structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "low",
+        "inference": "low",
+        "memory": "low"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, bipartite_matching, one_to_one and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, bipartite_matching, one_to_one structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "scheduling",
+      "name": "Scheduling",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "time_resources",
+        "precedence"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, time_resources, precedence is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; requires complete durations, resources, and constraints.",
+      "strengths": [
+        "Directly represents the optimization, time_resources, precedence structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, time_resources, precedence and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, time_resources, precedence structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "location_allocation",
+      "name": "Location Allocation",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "facility_demand_distance"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, facility_demand_distance is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Demand/location estimates must cover the planning domain.",
+      "strengths": [
+        "Directly represents the optimization, facility_demand_distance structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "medium",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, facility_demand_distance and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, facility_demand_distance structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "knapsack",
+      "name": "Knapsack",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "binary_selection",
+        "capacity"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, binary_selection, capacity is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; values, weights, and capacities must be known.",
+      "strengths": [
+        "Directly represents the optimization, binary_selection, capacity structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "high",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, binary_selection, capacity and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, binary_selection, capacity structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": true,
+        "stochastic": false
+      }
+    },
+    {
+      "id": "genetic_algorithm",
+      "name": "Genetic Algorithm",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "black_box",
+        "nonconvex",
+        "heuristic"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, black_box, nonconvex, heuristic is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; needs enough independent runs to characterize stochastic variability.",
+      "strengths": [
+        "Directly represents the optimization, black_box, nonconvex, heuristic structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Using a stochastic heuristic before LP/MILP/convex or exact structure has been ruled out.",
+        "Claiming global optimality from one random run."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, black_box, nonconvex, heuristic and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, black_box, nonconvex, heuristic structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable.",
+        "Do not prioritize when an LP, MILP, convex, graph, or other exact formulation is available."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": true
+      }
+    },
+    {
+      "id": "simulated_annealing",
+      "name": "Simulated Annealing",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "black_box",
+        "combinatorial",
+        "heuristic"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, black_box, combinatorial, heuristic is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; needs repeated runs and cooling-schedule sensitivity.",
+      "strengths": [
+        "Directly represents the optimization, black_box, combinatorial, heuristic structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "medium",
+        "inference": "low",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Using a stochastic heuristic before LP/MILP/convex or exact structure has been ruled out.",
+        "Claiming global optimality from one random run."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, black_box, combinatorial, heuristic and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, black_box, combinatorial, heuristic structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable.",
+        "Do not prioritize when an LP, MILP, convex, graph, or other exact formulation is available."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": true
+      }
+    },
+    {
+      "id": "particle_swarm_optimization",
+      "name": "Particle Swarm Optimization",
+      "family": "optimization",
+      "task_types": [
+        "optimization",
+        "decision"
+      ],
+      "problem_structure": [
+        "optimization",
+        "black_box",
+        "continuous",
+        "heuristic"
+      ],
+      "required_inputs": [
+        "problem specification",
+        "typed variables with units",
+        "data profile",
+        "target or objective",
+        "constraints when applicable"
+      ],
+      "output_type": "candidate decisions and objective diagnostics",
+      "assumptions": {
+        "mathematical": [
+          "The structure optimization, black_box, continuous, heuristic is an adequate abstraction."
+        ],
+        "statistical": [
+          "The observation/dependence assumptions used by estimation and validation are checked."
+        ],
+        "data": [
+          "Inputs exist, units are consistent, and leakage is excluded."
+        ],
+        "domain": [
+          "Variables, constraints, and boundary conditions have domain meaning."
+        ]
+      },
+      "sample_size_requirements": "Not sample-driven; needs repeated runs and swarm-size sensitivity.",
+      "strengths": [
+        "Directly represents the optimization, black_box, continuous, heuristic structure.",
+        "Supports explicit validation against a simple baseline."
+      ],
+      "weaknesses": [
+        "Results are unreliable when structural assumptions are violated.",
+        "Tuning or parameter uncertainty can change conclusions."
+      ],
+      "interpretability": "low",
+      "computational_cost": {
+        "training": "high",
+        "inference": "medium",
+        "memory": "medium"
+      },
+      "diagnostics": [
+        "assumption checks",
+        "residual/feasibility checks",
+        "stability and boundary checks"
+      ],
+      "validation_methods": [
+        "compare with a simple baseline",
+        "out-of-sample or scenario validation as applicable",
+        "sensitivity and robustness analysis"
+      ],
+      "recommended_metrics": [
+        "task-appropriate error or objective value",
+        "uncertainty/stability",
+        "feasibility or assumption violations"
+      ],
+      "sensitivity_analysis": [
+        "vary key parameters and preprocessing choices",
+        "report conclusion or ranking stability"
+      ],
+      "failure_modes": [
+        "structural mismatch",
+        "unidentified or unstable parameters",
+        "data leakage or invalid validation",
+        "unreported infeasibility/non-convergence"
+      ],
+      "anti_patterns": [
+        "Selecting this model because it looks advanced rather than because its structure fits.",
+        "Using a stochastic heuristic before LP/MILP/convex or exact structure has been ruled out.",
+        "Claiming global optimality from one random run."
+      ],
+      "when_to_use": [
+        "Use when evidence supports optimization, black_box, continuous, heuristic and the required inputs are available."
+      ],
+      "when_not_to_use": [
+        "Do not use when the required optimization, black_box, continuous, heuristic structure is absent or contradicted.",
+        "Do not use when required inputs or validation data are unavailable.",
+        "Do not prioritize when an LP, MILP, convex, graph, or other exact formulation is available."
+      ],
+      "baseline_models": [
+        "domain naive baseline",
+        "simpler same-task model"
+      ],
+      "alternative_models": [
+        "another catalog model with weaker assumptions",
+        "mechanism-based or exact alternative when structure permits"
+      ],
+      "possible_extensions": [
+        "uncertainty quantification",
+        "regularization or decomposition",
+        "scenario analysis"
+      ],
+      "paper_story_value": "Explain the structure-to-model link, assumptions, baseline comparison, validation, and boundary of conclusions; complexity alone is not innovation.",
+      "visualizations": [
+        "input/data diagnostic",
+        "fit/decision diagnostic",
+        "sensitivity or uncertainty plot"
+      ],
+      "implementation": {
+        "python": [
+          "standard library orchestration; use a verified numerical package if needed"
+        ],
+        "matlab": [
+          "Statistics and Machine Learning / Optimization tools as applicable"
+        ]
+      },
+      "references": [],
+      "selection_tags": {
+        "exact_solver_preferred": false,
+        "stochastic": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "format": "JSON-compatible YAML; loadable with Python json",
+  "purpose": "Generate candidate models for human review and experimental comparison, never an automatic final choice.",
+  "selection_dimensions": [
+    "problem_structure",
+    "data_profile",
+    "target",
+    "constraints",
+    "sample_size",
+    "interpretability",
+    "compute_budget"
+  ],
+  "families": [
+    {
+      "family": "regression",
+      "path": "regression/models.yaml",
+      "model_count": 9
+    },
+    {
+      "family": "time_series",
+      "path": "time_series/models.yaml",
+      "model_count": 10
+    },
+    {
+      "family": "machine_learning",
+      "path": "machine_learning/models.yaml",
+      "model_count": 6
+    },
+    {
+      "family": "clustering",
+      "path": "clustering/models.yaml",
+      "model_count": 4
+    },
+    {
+      "family": "evaluation_mcda",
+      "path": "evaluation_mcda/models.yaml",
+      "model_count": 7
+    },
+    {
+      "family": "optimization",
+      "path": "optimization/models.yaml",
+      "model_count": 13
+    },
+    {
+      "family": "multiobjective",
+      "path": "multiobjective/models.yaml",
+      "model_count": 5
+    },
+    {
+      "family": "graph",
+      "path": "graph/models.yaml",
+      "model_count": 6
+    },
+    {
+      "family": "mechanism",
+      "path": "mechanism/models.yaml",
+      "model_count": 5
+    },
+    {
+      "family": "stochastic",
+      "path": "stochastic/models.yaml",
+      "model_count": 5
+    },
+    {
+      "family": "data_processing",
+      "path": "data_processing/models.yaml",
+      "model_count": 6
+    }
+  ],
+  "model_count": 76
+}
