@@ -1,4 +1,0 @@
-interface:
-  display_name: "CUMCM Retrospective"
-  short_description: "Turn contest evidence into reusable team knowledge"
-  default_prompt: "Use $cumcm-retrospective to produce an evidence-backed postmortem and reusable assets."

@@ -1,1 +1,0 @@
-The reported RMSE is 0.82.

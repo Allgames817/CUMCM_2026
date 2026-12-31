@@ -1,1 +1,0 @@
-Q1: Allocate a fixed budget to minimize cost and emissions while maintaining service at or above a threshold. Report the Pareto trade-off.

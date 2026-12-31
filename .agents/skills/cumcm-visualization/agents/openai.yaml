@@ -1,4 +1,0 @@
-interface:
-  display_name: "CUMCM Visualization"
-  short_description: "Build evidence-bearing figures from registered results"
-  default_prompt: "Use $cumcm-visualization to create figures that answer a registered question."

@@ -1,20 +1,45 @@
+# Local inputs and generated results
+/data/
+/outputs/
+/results/
+/work/
+/tmp/
+*.xlsx
+*.xls
+*.csv
+*.npz
+*.npy
+*.log
+*.jsonl
+
+# Private submission, figures and proof of award
+*.zip
+*.rar
+*.7z
+*.pdf
+*.doc
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.pptx
+*.pem
+*.key
+.env
+.env.*
+/private/
+/证书与论文/
+/参赛备份/
+
+# Python and editors
 __pycache__/
 *.py[cod]
+.venv/
+venv/
 .pytest_cache/
-tests/.work/**
-!tests/.work/.gitkeep
-!tests/.work/**/
-!tests/.work/**/.gitkeep
-tests/.tmp/**
-!tests/.tmp/.gitkeep
-tests/artifacts/
-*.tmp
-
-# IDE
+.coverage
+.vscode/
 .idea/
-
-# Local-only heavy content: raw PDF library and filled knowledge
-# (already-tracked placeholders / remote catalogs stay in git history)
-corpus/
-knowledge/
-*.pdf
+.DS_Store
+Thumbs.db
+desktop.ini

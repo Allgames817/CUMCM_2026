@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "data/raw/C题/附件/附件1.xlsx",
+      "sha256": "66b87134f5ecccd68184d3539bb1293ef039f9e0fdd955a589b9bfa7f227c377",
+      "bytes": 16003
+    },
+    {
+      "path": "data/raw/C题/附件/附件2.xlsx",
+      "sha256": "2e95fd446bfafa0d8c59577b5c2e2ea8b3f1def20dde54a3062556f4da9b4c72",
+      "bytes": 907128
+    },
+    {
+      "path": "data/raw/C题/附件/附件3.xlsx",
+      "sha256": "8a61b06c52bd0d639a1cc37c61a7d9f5b75edcbca718f64c1bd3498ec9f9d843",
+      "bytes": 293526
+    },
+    {
+      "path": "data/raw/C题/附件/附件4.xlsx",
+      "sha256": "20e9c93aeab5e8e21ae4dd15587f9e190f7408692504c1319598461cd654fe71",
+      "bytes": 409790
+    },
+    {
+      "path": "data/raw/C题/附件/附件5/result1.xlsx",
+      "sha256": "28360e0974e7d6065394a8aba4e14a86773ae0036cc7d3ea1b211b515b03d688",
+      "bytes": 13323
+    }
+  ]
+}

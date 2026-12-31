@@ -1,0 +1,22 @@
+{
+  "q1": {
+    "cost_yuan": 35126.85,
+    "purchase_kwh": 59482.7
+  },
+  "q2": {
+    "total_cost_yuan": 14038563.52,
+    "emergency_kwh": 161785.73
+  },
+  "q3": {
+    "total_cost_yuan": 13718479.59,
+    "emergency_kwh": 29584.78
+  },
+  "q42": {
+    "total_cost_yuan": 14774299.91,
+    "emergency_kwh": 159325.72
+  },
+  "q43": {
+    "total_cost_yuan": 14397205.28,
+    "emergency_kwh": 17965.2
+  }
+}

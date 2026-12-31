@@ -1,4 +1,0 @@
-interface:
-  display_name: "CUMCM Data and Experiments"
-  short_description: "Inspect data and run traceable experiments"
-  default_prompt: "Use $cumcm-data-experiment to inspect data and register executed results."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "CUMCM Paper Architect"
-  short_description: "Build a traceable claim-to-evidence paper plan"
-  default_prompt: "Use $cumcm-paper-architect to build the paper evidence graph from stable results."
